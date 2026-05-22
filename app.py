@@ -89,7 +89,7 @@ def preprocess_from_pil(pil_img: Image.Image, target_size=(224, 224)) -> np.ndar
         np.ndarray de forme (1, H, W, 3), dtype float32, valeurs ∈ [0, 1].
     """
     img = pil_img.convert("RGB")
-    img_array = np.asarray(img, dtype=np.float32)
+    img_array = np.asarray(img, dtype=np.float32).resize(target_size, Image.Resampling.LANCZOS)
     img_array = np.expand_dims(img_array, axis=0)
     return img_array
 
