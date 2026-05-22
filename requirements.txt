@@ -1,0 +1,7 @@
+flask
+torch
+keras
+numpy
+pillow
+gunicorn
+psycopg2

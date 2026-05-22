@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Résultat</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      img { max-width: 420px; border-radius: 10px; display: block; margin-bottom: 1rem; }
+      .pill { padding:.5rem 1rem; margin-right:.5rem; border-radius:999px; border:1px solid #f8f2f2; background:#f5f5f5;  }
+      .btn { padding:.6rem 1rem; border-radius:8px; border:1px solid #222; background:#fff; text-decoration:none; }
+      .pill:hover { transform: scale(1.1); cursor: pointer; }
+      .pill:focus { outline: none; box-shadow: 0 0 0 3px #ddd; }
+    </style>
+  </head>
+  <body>
+    <h1>Résultat</h1>
+    <img src="{{ image_data_url }}" alt="submitted image" />
+    <h2>Classe prédite : {{ predicted_label }}</h2>
+    <p>Confiance : {{ '%.3f'|format(confidence) }}</p>
+
+    <form method="POST" action="/feedback">
+      <div>
+        {% for c in classes %}
+          <label class="pill">
+            <input type="radio" name="selected_class" value="{{ c }}" required style="margin-right:0.5em;vertical-align:middle;">{{ c }}
+          </label>
+        {% endfor %}
+      </div>
+
+      <input type="hidden" name="prediction" value="{{ predicted_label }}">
+      <input type="hidden" name="confidence" value="{{ confidence }}">
+      <input type="hidden" name="image_data_url" value="{{ image_data_url }}">
+      <p><button class="btn" type="submit">Envoyer un feedback (mock)</button></p>
+    </form>
+    <p><a href="/">↩︎ Revenir</a></p>
+  </body>
+</html>
